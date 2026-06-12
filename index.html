@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U+ 유심(USIM) 간편 가이드</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome 아이콘 로드 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Noto Sans KR 폰트 로드 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        uplusPink: '#E6007E',
+                        uplusLightPink: '#FFF0F6',
+                        uplusDarkPink: '#C00062',
+                    },
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-900 min-h-screen flex justify-center">
+
+    <!-- 모바일 전용 프레임 컨테이너 (최대 가로 450px 제한) -->
+    <div class="w-full max-w-md bg-white shadow-lg min-h-screen flex flex-col pb-12">
+        
+        <!-- 고객 전용 청정 헤더 (팀 명칭 완전 제거) -->
+        <header class="bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between sticky top-0 z-50">
+            <span class="text-uplusPink font-black text-2xl tracking-tighter">Simply. <span class="bg-uplusPink text-white px-2 py-0.5 rounded text-sm font-bold align-middle">U+</span></span>
+            <span class="text-xs text-gray-400 font-bold">유심 안전 가이드</span>
+        </header>
+
+        <!-- 대고객 신뢰 중심 비주얼 타이틀 -->
+        <section class="bg-gradient-to-b from-uplusLightPink to-white px-6 py-8 text-center border-b border-gray-100">
+            <div class="inline-block bg-uplusPink/10 text-uplusPink text-xs font-bold px-3 py-1 rounded-full mb-3">
+                소중한 개인정보 보호를 위한 필수 단계
+            </div>
+            <h1 class="text-xl font-black text-gray-900 leading-snug">
+                단말기 변경 고객님을 위한<br>
+                <span class="text-uplusPink">유심(USIM) 업데이트</span> 가이드
+            </h1>
+            <p class="text-xs text-gray-500 mt-2 font-medium">
+                안정적인 금융 거래와 완벽한 보안을 위해 아래 순서대로 확인해 주세요.
+            </p>
+        </section>
+
+        <!-- [필수] 업데이트 전 삼성 단말기 필수 사전설정 가이드 -->
+        <section class="p-5 bg-white">
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 space-y-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-amber-500/10 text-amber-600 flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                    </span>
+                    <strong class="text-amber-900 font-bold text-sm">삼성 갤럭시 필수 사전설정!</strong>
+                </div>
+                <div class="text-xs text-amber-800 leading-relaxed space-y-2">
+                    <p>
+                        휴대폰의 <strong>'다른 SIM 사용 제한'</strong> 옵션이 켜져 있으면 업데이트 도중 오류가 발생할 수 있습니다. 아래의 경로를 따라 해제한 후 다음 단계를 진행해 주세요.
+                    </p>
+                    <div class="bg-white/90 p-3.5 rounded-xl border border-amber-100 font-medium text-amber-950 leading-loose">
+                        <i class="fa-solid fa-gear mr-1 text-amber-600"></i> <strong>설정</strong> ➡️ <strong>보안 및 개인정보 보호</strong> ➡️ <strong>기타 보안 설정</strong> ➡️ <strong>SIM 카드 보안</strong> ➡️ <strong>'다른 SIM 사용 제한'</strong> 스위치 꺼두기
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 메인 단계별 상세 안내 영역 -->
+        <main class="px-5 space-y-5 flex-grow">
+
+            <!-- STEP 1: U+ONE 앱 유심 업데이트 -->
+            <div class="border border-gray-200 rounded-2xl bg-white shadow-sm overflow-hidden">
+                <!-- 아코디언 헤더 -->
+                <button onclick="toggleGuide(1)" class="w-full px-5 py-4.5 flex items-center justify-between bg-white hover:bg-gray-50 transition-colors text-left border-b border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-uplusPink text-white flex items-center justify-center text-sm font-black shadow-sm">1</span>
+                        <div>
+                            <span class="block font-black text-sm text-gray-950">U+ONE 앱 유심 업데이트</span>
+                            <span class="block text-[10px] text-gray-400 mt-0.5">안내를 보며 순서대로 터치해 보세요</span>
+                        </div>
+                    </div>
+                    <span id="arrow-1" class="text-gray-400 text-xs transition-transform duration-200 rotate-180"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+
+                <!-- 세로 배치 이미지 리스트 -->
+                <div id="body-1" class="bg-gray-50 p-4 space-y-5">
+                    
+                    <!-- 이미지 1-1 -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                        <span class="inline-block bg-uplusPink text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">1단계</span>
+                        <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/1.png" alt="U+one Step 1" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fff0f6/e6007e?text=Step+1'">
+                        <p class="text-xs font-bold text-gray-800 leading-normal">
+                            U+ONE 앱 실행 후 메인 화면의<br>
+                            <span class="text-uplusPink">'유심 업데이트 시작'</span> 배너 터치
+                        </p>
+                    </div>
+
+                    <!-- 이미지 1-2 -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                        <span class="inline-block bg-uplusPink text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">2단계</span>
+                        <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/2.png" alt="U+one Step 2" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fff0f6/e6007e?text=Step+2'">
+                        <p class="text-xs font-bold text-gray-800 leading-normal">
+                            또는 우측 상단 ☰ 메뉴 ➡️ MY ➡️ <br>
+                            <span class="text-uplusPink">'유심 업데이트'</span> 클릭
+                        </p>
+                    </div>
+
+                    <!-- 이미지 1-3 -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                        <span class="inline-block bg-uplusPink text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">3단계</span>
+                        <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/3.png" alt="U+one Step 3" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fff0f6/e6007e?text=Step+3'">
+                        <p class="text-xs font-bold text-gray-800 leading-normal">
+                            안전한 본인확인을 위해<br>
+                            <span class="text-uplusPink">보안 본인 인증</span>을 완료합니다
+                        </p>
+                    </div>
+
+                    <!-- 이미지 1-4 -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                        <span class="inline-block bg-uplusPink text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">4단계</span>
+                        <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/4.png" alt="U+one Step 4" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fff0f6/e6007e?text=Step+4'">
+                        <p class="text-xs font-bold text-gray-800 leading-normal">
+                            유심 업데이트 약관 확인 후<br>
+                            <span class="text-uplusPink">'동의하고 진행'</span> 터치
+                        </p>
+                    </div>
+
+                    <!-- 이미지 1-5 -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                        <span class="inline-block bg-uplusPink text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">5단계</span>
+                        <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/5.png" alt="U+one Step 5" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fff0f6/e6007e?text=Step+5'">
+                        <p class="text-xs font-bold text-gray-800 leading-normal">
+                            <span class="text-uplusPink">'업데이트 시작하기'</span> 터치 후<br>
+                            자동 전송 완료 시 휴대폰이 스스로 재부팅됩니다
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: 구글 플레이스토어 결제수단 재설정 -->
+            <div class="border border-gray-200 rounded-2xl bg-white shadow-sm overflow-hidden">
+                <!-- 아코디언 헤더 -->
+                <button onclick="toggleGuide(2)" class="w-full px-5 py-4.5 flex items-center justify-between bg-white hover:bg-gray-50 transition-colors text-left border-b border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center text-sm font-black shadow-sm">2</span>
+                        <div>
+                            <span class="block font-black text-sm text-gray-950">구글 플레이 소액결제 재설정</span>
+                            <span class="block text-[10px] text-gray-400 mt-0.5">유심 변경 후 차단된 결제수단을 풀어줍니다</span>
+                        </div>
+                    </div>
+                    <span id="arrow-2" class="text-gray-400 text-xs transition-transform duration-200"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+
+                <!-- 세로 배치 이미지 리스트 -->
+                <div id="body-2" class="hidden bg-gray-50 p-4 space-y-5">
+                    
+                    <!-- 이미지 2-1 -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                        <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">1단계</span>
+                        <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/g1.png" alt="GPlay Step 1" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fafafa/666666?text=GPlay+Step+1'">
+                        <p class="text-xs font-bold text-gray-800 leading-normal">
+                            구글 플레이스토어 우측 상단의<br>
+                            <span class="text-amber-600">'프로필 원(아이콘)'</span> 터치
+                        </p>
+                    </div>
+
+                    <!-- 이미지 2-2 -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                        <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">2단계</span>
+                        <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/g2.png" alt="GPlay Step 2" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fafafa/666666?text=GPlay+Step+2'">
+                        <p class="text-xs font-bold text-gray-800 leading-normal">
+                            메뉴 목록 중<br>
+                            <span class="text-amber-600">'결제 및 정기 결제'</span> 선택
+                        </p>
+                    </div>
+
+                    <!-- 이미지 2-3 -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                        <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">3단계</span>
+                        <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/g3.png" alt="GPlay Step 3" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fafafa/666666?text=GPlay+Step+3'">
+                        <p class="text-xs font-bold text-gray-800 leading-normal">
+                            상단의 <span class="text-amber-600">'결제 수단'</span> 선택
+                        </p>
+                    </div>
+
+                    <!-- 이미지 2-4 -->
+                    <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                        <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">4단계</span>
+                        <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/g4.png" alt="GPlay Step 4" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fafafa/666666?text=GPlay+Step+4'">
+                        <p class="text-xs font-bold text-gray-800 leading-normal">
+                            아래쪽의 <span class="text-amber-600">'LG U+ 결제 추가'</span> 터치
+                        </p>
+                    </div>
+
+                    <!-- 이미지 2-5 (이미지가 유실된 5단계는 아름다운 그래픽 카드로 대체) -->
+                    <div class="bg-green-50 border border-green-200 rounded-xl p-5 text-center space-y-3 shadow-xs">
+                        <div class="w-12 h-12 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto text-xl shadow-xs">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <span class="inline-block bg-green-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">완료</span>
+                        <h4 class="text-sm font-black text-green-900 leading-none">등록 완료</h4>
+                        <p class="text-xs font-semibold text-green-800 leading-relaxed">
+                            결제 수단에 <strong>LG U+</strong>가 정상적으로 추가되었습니다.<br>이제 평소처럼 구글 결제를 안심하고 이용하실 수 있습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: 삼성월렛(삼성페이) 재인증 및 수동 카드 재등록 -->
+            <div class="border border-gray-200 rounded-2xl bg-white shadow-sm overflow-hidden">
+                <!-- 아코디언 헤더 -->
+                <button onclick="toggleGuide(3)" class="w-full px-5 py-4.5 flex items-center justify-between bg-white hover:bg-gray-50 transition-colors text-left border-b border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-sm font-black shadow-sm">3</span>
+                        <div>
+                            <span class="block font-black text-sm text-gray-950">삼성월렛(삼성페이) 재인증</span>
+                            <span class="block text-[10px] text-gray-400 mt-0.5">보안을 위해 기존에 사용하시던 카드를 다시 등록합니다</span>
+                        </div>
+                    </div>
+                    <span id="arrow-3" class="text-gray-400 text-xs transition-transform duration-200"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+
+                <!-- 세로 배치 맞춤 가이드 목록 -->
+                <div id="body-3" class="hidden bg-gray-50 p-4 space-y-5">
+                    
+                    <!-- 섹션 1: 유심 업데이트 후 본인인증 4단계 -->
+                    <div class="bg-blue-50/40 border border-blue-100 rounded-2xl p-4.5 space-y-4">
+                        <div class="flex items-center gap-2 border-b border-blue-100 pb-2.5">
+                            <span class="w-5 h-5 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px] font-black"><i class="fa-solid fa-arrows-spin"></i></span>
+                            <strong class="text-blue-950 font-bold text-xs">순서 1. 유심 업데이트 완료 후 재인증</strong>
+                        </div>
+
+                        <!-- s1 -->
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                            <span class="inline-block bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">1단계</span>
+                            <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/s1.png" alt="Samsung Wallet Step 1" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/f0f4ff/0022cc?text=S+Wallet+1'">
+                            <p class="text-xs font-bold text-gray-800 leading-normal">
+                                업데이트 완료 후 <strong>휴대폰 재부팅</strong> ➡️<br>
+                                <span class="text-blue-600">'삼성월렛(삼성페이)' 앱 실행</span> 후 본인확인창 확인
+                            </p>
+                        </div>
+
+                        <!-- s2 -->
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                            <span class="inline-block bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">2단계</span>
+                            <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/s2.png" alt="Samsung Wallet Step 2" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/f0f4ff/0022cc?text=S+Wallet+2'">
+                            <p class="text-xs font-bold text-gray-800 leading-normal">
+                                본인확인을 위해 <span class="text-blue-600">삼성계정에 로그인</span>합니다.
+                            </p>
+                        </div>
+
+                        <!-- s3 -->
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                            <span class="inline-block bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">3단계</span>
+                            <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/s3.png" alt="Samsung Wallet Step 3" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/f0f4ff/0022cc?text=S+Wallet+3'">
+                            <p class="text-xs font-bold text-gray-800 leading-normal">
+                                이용약관에 동의하고, 보안을 위해<br>
+                                <span class="text-blue-600">삼성계정 2단계 인증</span>을 진행합니다.
+                            </p>
+                        </div>
+
+                        <!-- s4 -->
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                            <span class="inline-block bg-blue-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">4단계</span>
+                            <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/s4.png" alt="Samsung Wallet Step 4" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/f0f4ff/0022cc?text=S+Wallet+4'">
+                            <p class="text-xs font-bold text-gray-800 leading-normal">
+                                기존에 설정하셨던 <span class="text-blue-600">지문인식</span> 또는<br>
+                                <span class="text-blue-600">결제 비밀번호</span>를 인증하여 완료합니다.
+                            </p>
+                        </div>
+
+                        <div class="bg-white p-3.5 rounded-xl border border-blue-100 text-[11px] font-bold text-blue-900 flex items-center gap-2">
+                            <span class="text-sm"><i class="fa-solid fa-clipboard-check text-blue-600"></i></span>
+                            <span>지문 및 비밀번호 입력 완료 후, 기존 결제카드가 정상적으로 복구되어 보이는지 최종 확인해 주세요.</span>
+                        </div>
+                    </div>
+
+                    <!-- 섹션 2: 카드가 안 보일 때 수동 결제카드 재등록 2단계 -->
+                    <div class="bg-amber-50/40 border border-amber-100 rounded-2xl p-4.5 space-y-4">
+                        <div class="flex items-center gap-2 border-b border-amber-100 pb-2.5">
+                            <span class="w-5 h-5 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-black"><i class="fa-solid fa-plus"></i></span>
+                            <strong class="text-amber-950 font-bold text-xs">순서 2. 카드가 사라졌거나 쓸 수 없을 때</strong>
+                        </div>
+
+                        <!-- s5 -->
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                            <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">카드 재등록 1단계</span>
+                            <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/s5.png" alt="Samsung Wallet Step 5" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fdfbf7/b45309?text=S+Wallet+5'">
+                            <p class="text-xs font-bold text-gray-800 leading-normal">
+                                삼성월렛 우측 상단의 <span class="text-amber-600">더하기(+) 버튼</span> 터치 후<br>
+                                <span class="text-amber-600">'결제 카드'</span> 항목을 선택합니다.
+                            </p>
+                        </div>
+
+                        <!-- s6 -->
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 shadow-sm space-y-3 text-center">
+                            <span class="inline-block bg-amber-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">카드 재등록 2단계</span>
+                            <img src="https://raw.githubusercontent.com/jeongkisun/usim/refs/heads/main/s6.png" alt="Samsung Wallet Step 6" class="w-full max-w-[280px] mx-auto rounded-lg shadow-sm border border-gray-100" onerror="this.onerror=null; this.src='https://placehold.co/240x320/fdfbf7/b45309?text=S+Wallet+6'">
+                            <p class="text-xs font-bold text-gray-800 leading-normal">
+                                기존 카드 재등록 또는 실물 카드 사진촬영 입력 후,<br>
+                                <span class="text-amber-600">카드사 본인인증 및 비밀번호/지문 등록</span>을 완료합니다.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 유심 업데이트 실패 대응 안내 박스 -->
+            <div class="bg-gray-100 border border-gray-200 rounded-2xl p-4.5 space-y-2 text-xs text-gray-600">
+                <div class="flex items-center gap-1.5 text-uplusPink font-bold">
+                    <i class="fa-solid fa-circle-exclamation text-sm"></i>
+                    <span>진행 중 에러가 발생하거나 어려우신가요?</span>
+                </div>
+                <p class="leading-relaxed text-gray-500 font-medium">
+                    전송 불가 등 시스템 에러 발생 시 가까운 대리점으로 문의해 주시면 즉시 <strong>무상 유심 교체</strong>를 통해 차질 없이 처리해 드릴 것을 보장합니다.
+                </p>
+            </div>
+
+        </main>
+
+        <!-- 심플 고객 친화 푸터 -->
+        <footer class="text-center px-6 mt-8">
+            <p class="text-[10px] text-gray-400 leading-normal">
+                본 가이드는 고객님의 완벽한 개인정보 보안 관리를 위한 유플러스 공식 유심 진입 캠페인 안내 가이드입니다.
+            </p>
+        </footer>
+
+    </div>
+
+    <script>
+        // 세로 아코디언 가이드 토글 제어
+        function toggleGuide(index, forceOpen = false) {
+            const body = document.getElementById('body-' + index);
+            const arrow = document.getElementById('arrow-' + index);
+            
+            if (!body || !arrow) return;
+
+            const isCurrentlyHidden = body.classList.contains('hidden');
+
+            if (isCurrentlyHidden || forceOpen) {
+                // 부드럽게 열기
+                body.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+                
+                // 선택한 가이드 외에 다른 가이드들은 자동으로 닫히도록 해 모바일 긴 스크롤 방지
+                for (let i = 1; i <= 3; i++) {
+                    if (i !== index) {
+                        const targetBody = document.getElementById('body-' + i);
+                        const targetArrow = document.getElementById('arrow-' + i);
+                        if (targetBody && targetArrow) {
+                            targetBody.classList.add('hidden');
+                            targetArrow.classList.remove('rotate-180');
+                        }
+                    }
+                }
+            } else {
+                // 닫기
+                body.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // 기본 첫 로드 시, 1단계(U+ONE 앱 유심 업데이트) 영역은 자동으로 활성화해둡니다.
+        window.onload = function() {
+            toggleGuide(1, true);
+        };
+    </script>
+</body>
+</html>
